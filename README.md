@@ -46,6 +46,7 @@ The skill supports two complementary ways of organizing model calculations, depe
 | **P&L / sequential** | Line items follow the calculation sequence, with intermediate subtotals and financial results presented beneath their contributing items. | Profit and loss (P&L) statements, cash flow forecasts, profitability bridges and other financial analyses where the progression from inputs to results matters. |
 
 ### Illustrative layouts
+For reference only, below picture is generated / rendered by ChatGPT, and therefore has a few alignment issues which would not happen in the real excel model
 
 **Aggregated / output-first — market sizing example**
 
