@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Consulting model canonical blueprint",
+  "type":"object", "required":["groups"],
+  "properties":{
+    "overview":{"type":"object"},"parameters":{"type":"object"},
+    "schedules":{"type":"object","additionalProperties":{"type":"array","items":{"type":"object"}}},
+    "groups":{"type":"array","minItems":1,"items":{"type":"object","required":["kind","title","sheets"],"properties":{"kind":{"enum":["output","input","calculation","validation","source"]},"title":{"type":"string"},"sheets":{"type":"array","minItems":1,"items":{"oneOf":[{"$ref":"#/$defs/repeat"},{"$ref":"#/$defs/sheet"}]}}}}}
+  },
+  "$defs":{
+    "repeat":{"type":"object","required":["$repeat"],"additionalProperties":false,"properties":{"$repeat":{"type":"object","required":["var","over"],"properties":{"var":{"type":"string","pattern":"^[A-Za-z_][A-Za-z0-9_]*$"},"over":{"type":["array","string"]},"items":{"type":"array","items":{"type":"object"}},"schedule":{"type":"string"}},"oneOf":[{"required":["items"]},{"required":["schedule"]}],"additionalProperties":false}}},
+    "sheet":{"type":"object","required":["kind"],"properties":{"kind":{"enum":["output","input","calculation","source","qa"]},"name":{"type":"string"},"title":{"type":"string"},"hierarchy_mode":{"enum":["output_first","sequential"]},"columns":{"type":["array","string"]},"rows":{"type":"array","items":{"oneOf":[{"$ref":"#/$defs/repeat"},{"$ref":"#/$defs/row"}]} }},"if":{"properties":{"kind":{"const":"qa"}}},"else":{"required":["name","title","columns","rows"]}},
+    "row":{"type":"object","required":["key","role"],"properties":{"key":{"type":"string"},"role":{"enum":["level1","level2","level3","level4","detail","blank"]},"cells":{"type":"object"},"series":{"type":["array","object","string"]},"formula":{"type":"string","pattern":"^="},"input_comment":{"type":"string"},"group_output":{"type":"boolean"},"heading_reason":{"type":"string"},"supporting_driver":{"type":"boolean"},"preview_cells":{"type":"object"},"preview_series":{"type":["array","object","string"]},"preview_formula":{"type":"string","pattern":"^="},"preview_semantic":{"enum":["input","source","formula","rate","decimal","link"]}},"allOf":[{"if":{"properties":{"role":{"pattern":"^level"}}},"then":{"required":["group_output"]}}]}
+  }
+}

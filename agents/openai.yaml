@@ -1,0 +1,13 @@
+interface:
+  display_name: Consulting Financial Model
+  short_description: Build and audit template-faithful consulting Excel models after
+    logic approval.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
